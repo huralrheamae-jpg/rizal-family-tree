@@ -3,22 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Family Tree of Dr. Jose Rizal - Dark Cyan Neon" />
-<title>Family Tree of Dr. Jose Rizal - Dark Cyan</title>
+<meta name="description" content="Family Tree of Dr. Jose Rizal - Dark Cyan Neon, Click to view description" />
+<title>Family Tree of Dr. Jose Rizal </title>
 <style>
- 
+  
   :root{
-    --bg:#00141a;
-    --ink:#eaffff;
-    --muted:#8adbe8;
-    --cyan:#00e5ff;
-    --cyan-soft:#00bcd4;
-    --line:#00e5ff;
-    --card:#022a33;
-    --card-2:#033845;
-    --highlight-bg:#00e5ff;
-    --highlight-ink:#00141a;
-    --border:#00bcd4;
+    --bg:#00141a; --ink:#eaffff; --muted:#8adbe8;
+    --cyan:#00e5ff; --cyan-soft:#00bcd4;
+    --card:#022a33; --card-2:#033845;
+    --highlight-bg:#00e5ff; --highlight-ink:#00141a;
     --radius:14px;
   }
   *{box-sizing:border-box}
@@ -40,16 +33,15 @@
     border-radius:999px;font-family:Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.1em;
     box-shadow:0 0 22px rgba(0,229,255,.7);
   }
+  .hint{font-family:Arial,sans-serif;font-size:13px;color:#8adbe8;margin-top:10px;opacity:.9}
   .section-title{
     margin:30px 0 14px;color:var(--cyan);font-size:13px;letter-spacing:.18em;
     text-transform:uppercase;font-family:Arial,sans-serif;font-weight:800;
     text-shadow:0 0 12px rgba(0,229,255,.6);
   }
-
-  
   .connector-v{width:3px;height:20px;background:var(--cyan);margin:0 auto;box-shadow:0 0 10px var(--cyan);border-radius:2px}
 
-  
+ 
   .row{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
   .row.two .person{flex:1 1 340px;max-width:420px}
   .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -60,9 +52,11 @@
   
   .person{
     background:var(--card);border:2px solid var(--cyan-soft);border-radius:var(--radius);
-    padding:14px 10px;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    padding:14px 10px;cursor:pointer;text-align:center;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
   }
   .person:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 0 22px rgba(0,229,255,.35)}
+  .person:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
   .person--paternal{background:linear-gradient(180deg,#033845,#022a33)}
   .person--maternal{background:linear-gradient(180deg,#043a4a,#022a33)}
   .person--highlight{
@@ -74,8 +68,9 @@
   .person h3{margin:0;font-size:15.5px;letter-spacing:.02em;color:#fff}
   .person p{margin:4px 0 0;font-size:12.5px;color:var(--muted);white-space:pre-line}
   .person--highlight p{color:#003d47}
+  .person .tap{margin-top:8px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.08em;color:#7ee8f5;opacity:.85}
 
-  
+ 
   .couple{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;position:relative}
   .couple .person{flex:1 1 300px;max-width:380px}
   .couple::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:20px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
@@ -83,6 +78,27 @@
   .child-wrap::before{content:"";position:absolute;left:50%;top:-20px;width:3px;height:20px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
   .child-wrap .person{max-width:420px;width:100%}
 
+  
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(0,10,14,.75);backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;padding:18px;z-index:100;
+  }
+  .modal-backdrop.open{display:flex}
+  .modal{
+    background:#022a33;border:2px solid var(--cyan);border-radius:18px;
+    max-width:520px;width:100%;padding:24px 22px;text-align:left;position:relative;
+    box-shadow:0 0 40px rgba(0,229,255,.5);animation:pop .18s ease;
+  }
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal h2{margin:0 0 4px;color:#fff;font-size:22px}
+  .modal .modal-sub{margin:0;color:var(--muted);font-size:13px;white-space:pre-line}
+  .modal .modal-desc{margin:14px 0 0;color:#eaffff;font-family:Arial,sans-serif;font-size:15px;line-height:1.65}
+  .modal .modal-tag{display:inline-block;margin-top:14px;padding:5px 10px;background:var(--cyan);color:#00141a;border-radius:999px;font-family:Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:.08em}
+  .modal-close{
+    position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;
+    background:#00141a;color:#fff;font-size:18px;cursor:pointer;border:1px solid var(--cyan);
+  }
+  .modal-close:hover{background:var(--cyan);color:#00141a}
   .footnote{font-family:Arial,sans-serif;font-size:12px;color:#5a9aa5;margin-top:28px}
 </style>
 </head>
@@ -91,73 +107,125 @@
   <header class="hero">
     <h1>FAMILY TREE OF DR. JOSE RIZAL</h1>
     <p>Jose Protacio Rizal Mercado y Alonso Realonda &nbsp;|&nbsp; June 19, 1861 - Dec. 30, 1896</p>
-    <span class="badge"> 11 SIBLINGS &nbsp;•&nbsp; JOSE IS THE 7TH</span>
+    <span class="badge">11 SIBLINGS &nbsp;•&nbsp; JOSE IS THE 7TH</span>
+    <p class="hint">👆 Click any name to see a short description</p>
   </header>
 
   <div id="app"></div>
-
+  <p class="footnote">Dark Cyan Professional Version | Based on Rizal Law (RA 1425)</p>
 </main>
+
+
+<div class="modal-backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalName">
+  <div class="modal">
+    <button class="modal-close" id="closeBtn" aria-label="Close">✕</button>
+    <h2 id="modalName"></h2>
+    <p class="modal-sub" id="modalSub"></p>
+    <p class="modal-desc" id="modalDesc"></p>
+    <span class="modal-tag" id="modalTag"></span>
+  </div>
+</div>
 
 <script>
 
 const DATA = {
   grandparents: [
-    { name:" JUAN MERCADO", sub:"Paternal Grandfather", variant:"paternal" },
-    { name:" CIRILA ALEJANDRA", sub:"Paternal Grandmother", variant:"paternal" },
-    { name:" LORENZO ALONSO", sub:"Maternal Grandfather", variant:"maternal" },
-    { name:" BRIGIDA DE QUINTOS", sub:"Maternal Grandmother", variant:"maternal" },
+    { name:"JUAN MERCADO", sub:"Paternal Grandfather", variant:"paternal", desc:"Grandfather of Jose Rizal on his father's side. The Mercado family was known in Calamba for farming and business.", tag:"PATERNAL" },
+    { name:"CIRILA ALEJANDRA", sub:"Paternal Grandmother", variant:"paternal", desc:"Grandmother of Jose Rizal on his father's side. She was part of the Mercado family in Calamba.", tag:"PATERNAL" },
+    { name:"LORENZO ALONSO", sub:"Maternal Grandfather", variant:"maternal", desc:"Grandfather of Jose Rizal on his mother's side. He was a government official in Biñan, Laguna.", tag:"MATERNAL" },
+    { name:"BRIGIDA DE QUINTOS", sub:"Maternal Grandmother", variant:"maternal", desc:"Grandmother of Jose Rizal on his mother's side. She came from a well-known family in Biñan.", tag:"MATERNAL" },
   ],
   parents: [
-    { name:"FRANCISCO MERCADO RIZAL", sub:"1818 - 1898\nFather" },
-    { name:"TEODORA ALONSO REALONDA", sub:"1827 - 1911\nMother" },
+    { name:"FRANCISCO MERCADO RIZAL", sub:"1818 - 1898\nFather", desc:"Father of Jose Rizal. A landowner, farmer, and businessman in Calamba. He supported Rizal's education.", tag:"FATHER" },
+    { name:"TEODORA ALONSO REALONDA", sub:"1827 - 1911\nMother", desc:"Mother of Jose Rizal. She was his first teacher. She taught him how to read, write, and pray.", tag:"MOTHER" },
   ],
   siblingsTop: [
-    { name:" SATURNINA", sub:"1850 - 1913\nNeneng" },
-    { name:" PACIANO", sub:"1851 - 1930\nElder Brother" },
-    { name:" NARCISA", sub:"1852 - 1939\nSisa" },
-    { name:" OLYMPIA", sub:"1855 - 1887\nYpia" },
-    { name:" LUCIA", sub:"1857 - 1919\nLucia" },
-    { name:" MARIA", sub:"1859 - 1945\nBiang" },
-    { name:" JOSE RIZAL", sub:"1861 - 1896\nPepe / National Hero", highlight:true },
-    { name:" CONCEPCION", sub:"1862 - 1865\nConcha - Died Young" },
+    { name:"1. SATURNINA", sub:"1850 - 1913\nNeneng", desc:"Eldest sister of Rizal. She was called Neneng. She helped Rizal by sending him letters and support.", tag:"ELDEST SISTER" },
+    { name:"2. PACIANO", sub:"1851 - 1930\nElder Brother", desc:"Elder brother of Rizal and his greatest influence. He paid for Rizal's education and encouraged him to fight with his pen.", tag:"ELDER BROTHER" },
+    { name:"3. NARCISA", sub:"1852 - 1939\nSisa", desc:"Third child. She was called Sisa. She kept many of Rizal's letters and helped preserve his memory.", tag:"SISTER" },
+    { name:"4. OLYMPIA", sub:"1855 - 1887\nYpia", desc:"Fourth child. She was called Ypia. Rizal loved her very much and was sad when she died young.", tag:"SISTER" },
+    { name:"5. LUCIA", sub:"1857 - 1919\nLucia", desc:"Fifth child. She married Mariano Herbosa, who died during the cholera epidemic.", tag:"SISTER" },
+    { name:"6. MARIA", sub:"1859 - 1945\nBiang", desc:"Sixth child. She was called Biang. She was close to Rizal and often exchanged letters with him.", tag:"SISTER" },
+    { name:"7. JOSE RIZAL", sub:"1861 - 1896\nPepe / National Hero", highlight:true, desc:"The National Hero of the Philippines. A doctor, writer, and reformist. He wrote Noli Me Tangere and El Filibusterismo to expose the abuses in the Philippines.", tag:"★ NATIONAL HERO" },
+    { name:"8. CONCEPCION", sub:"1862 - 1865\nConcha - Died Young", desc:"Eighth child. She was called Concha. She died at only 3 years old. Rizal was very sad about her death.", tag:"SISTER" },
   ],
   siblingsBottom: [
-    { name:" JOSEFA", sub:"1865 - 1945\nPanggoy" },
-    { name:" TRINIDAD", sub:"1868 - 1951\nTrining" },
-    { name:" SOLEDAD", sub:"1870 - 1929\nCholeng" },
+    { name:"9. JOSEFA", sub:"1865 - 1945\nPanggoy", desc:"Ninth child. She was called Panggoy. She was unmarried and became a member of the Katipunan.", tag:"SISTER" },
+    { name:"10. TRINIDAD", sub:"1868 - 1951\nTrining", desc:"Tenth child. She was called Trining. She kept Rizal's famous lamp and helped in the Katipunan.", tag:"SISTER" },
+    { name:"11. SOLEDAD", sub:"1870 - 1929\nCholeng", desc:"Youngest child. She was called Choleng. She was a teacher and the youngest sister of Rizal.", tag:"YOUNGEST SISTER" },
   ],
   ownFamily: {
-    father:{ name:"JOSE RIZAL", sub:"1861 - 1896", highlight:true },
-    mother:{ name:"JOSEPHINE BRACKEN", sub:"1876 - 1902\nWife (Ireland)" },
-    child:{ name:"FRANCISCO RIZAL", sub:"1895 - 1895\nSon - Died at Birth" },
+    father:{ name:"JOSE RIZAL", sub:"1861 - 1896", highlight:true, desc:"The National Hero of the Philippines. A doctor, writer, and reformist. He wrote Noli Me Tangere and El Filibusterismo.", tag:"★ NATIONAL HERO" },
+    mother:{ name:"JOSEPHINE BRACKEN", sub:"1876 - 1902\nWife (Ireland)", desc:"Wife of Jose Rizal. She came from Ireland. They met in Dapitan and lived together during his exile.", tag:"WIFE" },
+    child:{ name:"FRANCISCO RIZAL", sub:"1895 - 1895\nSon - Died at Birth", desc:"Son of Jose Rizal and Josephine Bracken. He was born in Dapitan but died at birth.", tag:"SON" },
   }
 };
 
-
+/
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const Card = m => `
-  <article class="person ${m.variant?`person--${m.variant}`:""} ${m.highlight?"person--highlight":""}">
+const Card = (m, id) => `
+  <article class="person ${m.variant?`person--${m.variant}`:""} ${m.highlight?"person--highlight":""}" data-id="${id}" tabindex="0" role="button" aria-label="View details of ${esc(m.name)}">
     <h3>${esc(m.name)}</h3><p>${esc(m.sub)}</p>
+    <div class="tap">TAP TO VIEW →</div>
   </article>`;
+
+
+const ALL = {};
+let i = 0;
+const add = (m) => { const id = "p"+(i++); ALL[id] = m; return id; };
 
 document.getElementById("app").innerHTML = `
   <h2 class="section-title">Grandparents</h2>
-  <div class="row two">${DATA.grandparents.slice(0,2).map(Card).join("")}</div>
+  <div class="row two">${DATA.grandparents.slice(0,2).map(m=>Card(m, add(m))).join("")}</div>
   <div style="height:12px"></div>
-  <div class="row two">${DATA.grandparents.slice(2).map(Card).join("")}</div>
+  <div class="row two">${DATA.grandparents.slice(2).map(m=>Card(m, add(m))).join("")}</div>
   <div class="connector-v"></div>
   <h2 class="section-title">Parents</h2>
-  <div class="row two">${DATA.parents.map(Card).join("")}</div>
+  <div class="row two">${DATA.parents.map(m=>Card(m, add(m))).join("")}</div>
   <div class="connector-v"></div>
   <h2 class="section-title">11 Siblings &nbsp;|&nbsp; Jose is the 7th</h2>
-  <div class="grid-4">${DATA.siblingsTop.map(Card).join("")}</div>
-  <div class="grid-3">${DATA.siblingsBottom.map(Card).join("")}</div>
+  <div class="grid-4">${DATA.siblingsTop.map(m=>Card(m, add(m))).join("")}</div>
+  <div class="grid-3">${DATA.siblingsBottom.map(m=>Card(m, add(m))).join("")}</div>
   <h2 class="section-title">Rizal's Own Family</h2>
-  <div class="couple">${Card(DATA.ownFamily.father)}${Card(DATA.ownFamily.mother)}</div>
+  <div class="couple">${Card(DATA.ownFamily.father, add(DATA.ownFamily.father))}${Card(DATA.ownFamily.mother, add(DATA.ownFamily.mother))}</div>
   <div class="child-wrap">
-    <article class="person person--child"><h3>${esc(DATA.ownFamily.child.name)}</h3><p>${esc(DATA.ownFamily.child.sub)}</p></article>
+    <article class="person person--child" data-id="${add(DATA.ownFamily.child)}" tabindex="0" role="button">
+      <h3>${esc(DATA.ownFamily.child.name)}</h3><p>${esc(DATA.ownFamily.child.sub)}</p><div class="tap">TAP TO VIEW →</div>
+    </article>
   </div>
 `;
+
+
+const backdrop = document.getElementById("backdrop");
+const modalName = document.getElementById("modalName");
+const modalSub = document.getElementById("modalSub");
+const modalDesc = document.getElementById("modalDesc");
+const modalTag = document.getElementById("modalTag");
+
+function openModal(id){
+  const m = ALL[id];
+  if(!m) return;
+  modalName.textContent = m.name;
+  modalSub.textContent = m.sub;
+  modalDesc.textContent = m.desc;
+  modalTag.textContent = m.tag || "";
+  backdrop.classList.add("open");
+}
+function closeModal(){ backdrop.classList.remove("open"); }
+
+document.getElementById("app").addEventListener("click", (e) => {
+  const card = e.target.closest(".person");
+  if(card) openModal(card.dataset.id);
+});
+document.getElementById("app").addEventListener("keydown", (e) => {
+  if(e.key === "Enter" || e.key === " "){
+    const card = e.target.closest(".person");
+    if(card){ e.preventDefault(); openModal(card.dataset.id); }
+  }
+});
+document.getElementById("closeBtn").addEventListener("click", closeModal);
+backdrop.addEventListener("click", (e) => { if(e.target === backdrop) closeModal(); });
+document.addEventListener("keydown", (e) => { if(e.key === "Escape") closeModal(); });
 </script>
 </body>
 </html>
