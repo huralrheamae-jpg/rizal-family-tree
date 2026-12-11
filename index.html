@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Family Tree of Dr. Jose Rizal - Dark Cyan Neon" />
+<title>Family Tree of Dr. Jose Rizal - Dark Cyan</title>
+<style>
+ 
+  :root{
+    --bg:#00141a;
+    --ink:#eaffff;
+    --muted:#8adbe8;
+    --cyan:#00e5ff;
+    --cyan-soft:#00bcd4;
+    --line:#00e5ff;
+    --card:#022a33;
+    --card-2:#033845;
+    --highlight-bg:#00e5ff;
+    --highlight-ink:#00141a;
+    --border:#00bcd4;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:radial-gradient(1000px 500px at 50% -100px, #034a5a 0%, var(--bg) 60%);
+    background-color:var(--bg);color:var(--ink);
+    font-family:Georgia, "Times New Roman", serif;line-height:1.4;min-height:100vh;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:30px 18px 48px;text-align:center}
+
+  
+  .hero h1{
+    margin:0;font-size:clamp(24px,4vw,38px);color:#fff;letter-spacing:.03em;
+    text-shadow:0 0 18px rgba(0,229,255,.8), 0 0 40px rgba(0,229,255,.4);
+  }
+  .hero p{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+  .hero .badge{
+    display:inline-block;margin-top:12px;padding:7px 16px;background:var(--cyan);color:#00141a;
+    border-radius:999px;font-family:Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.1em;
+    box-shadow:0 0 22px rgba(0,229,255,.7);
+  }
+  .section-title{
+    margin:30px 0 14px;color:var(--cyan);font-size:13px;letter-spacing:.18em;
+    text-transform:uppercase;font-family:Arial,sans-serif;font-weight:800;
+    text-shadow:0 0 12px rgba(0,229,255,.6);
+  }
+
+  
+  .connector-v{width:3px;height:20px;background:var(--cyan);margin:0 auto;box-shadow:0 0 10px var(--cyan);border-radius:2px}
+
+  
+  .row{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+  .row.two .person{flex:1 1 340px;max-width:420px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:14px auto 0}
+  @media(max-width:860px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.grid-4,.grid-3{grid-template-columns:1fr}.grid-3{max-width:100%}}
+
+  
+  .person{
+    background:var(--card);border:2px solid var(--cyan-soft);border-radius:var(--radius);
+    padding:14px 10px;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .person:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 0 22px rgba(0,229,255,.35)}
+  .person--paternal{background:linear-gradient(180deg,#033845,#022a33)}
+  .person--maternal{background:linear-gradient(180deg,#043a4a,#022a33)}
+  .person--highlight{
+    background:var(--highlight-bg);border-color:#fff;border-width:3px;
+    box-shadow:0 0 28px rgba(0,229,255,.9), 0 0 60px rgba(0,229,255,.4);
+  }
+  .person--highlight h3,.person--highlight p{color:var(--highlight-ink) !important}
+  .person--child{background:var(--card-2);border-color:var(--cyan)}
+  .person h3{margin:0;font-size:15.5px;letter-spacing:.02em;color:#fff}
+  .person p{margin:4px 0 0;font-size:12.5px;color:var(--muted);white-space:pre-line}
+  .person--highlight p{color:#003d47}
+
+  
+  .couple{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;position:relative}
+  .couple .person{flex:1 1 300px;max-width:380px}
+  .couple::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:20px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .child-wrap{margin-top:20px;display:flex;justify-content:center;position:relative}
+  .child-wrap::before{content:"";position:absolute;left:50%;top:-20px;width:3px;height:20px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .child-wrap .person{max-width:420px;width:100%}
+
+  .footnote{font-family:Arial,sans-serif;font-size:12px;color:#5a9aa5;margin-top:28px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <h1>FAMILY TREE OF DR. JOSE RIZAL</h1>
+    <p>Jose Protacio Rizal Mercado y Alonso Realonda &nbsp;|&nbsp; June 19, 1861 - Dec. 30, 1896</p>
+    <span class="badge"> 11 SIBLINGS &nbsp;•&nbsp; JOSE IS THE 7TH</span>
+  </header>
+
+  <div id="app"></div>
+
+</main>
+
+<script>
+
+const DATA = {
+  grandparents: [
+    { name:" JUAN MERCADO", sub:"Paternal Grandfather", variant:"paternal" },
+    { name:" CIRILA ALEJANDRA", sub:"Paternal Grandmother", variant:"paternal" },
+    { name:" LORENZO ALONSO", sub:"Maternal Grandfather", variant:"maternal" },
+    { name:" BRIGIDA DE QUINTOS", sub:"Maternal Grandmother", variant:"maternal" },
+  ],
+  parents: [
+    { name:"FRANCISCO MERCADO RIZAL", sub:"1818 - 1898\nFather" },
+    { name:"TEODORA ALONSO REALONDA", sub:"1827 - 1911\nMother" },
+  ],
+  siblingsTop: [
+    { name:" SATURNINA", sub:"1850 - 1913\nNeneng" },
+    { name:" PACIANO", sub:"1851 - 1930\nElder Brother" },
+    { name:" NARCISA", sub:"1852 - 1939\nSisa" },
+    { name:" OLYMPIA", sub:"1855 - 1887\nYpia" },
+    { name:" LUCIA", sub:"1857 - 1919\nLucia" },
+    { name:" MARIA", sub:"1859 - 1945\nBiang" },
+    { name:" JOSE RIZAL", sub:"1861 - 1896\nPepe / National Hero", highlight:true },
+    { name:" CONCEPCION", sub:"1862 - 1865\nConcha - Died Young" },
+  ],
+  siblingsBottom: [
+    { name:" JOSEFA", sub:"1865 - 1945\nPanggoy" },
+    { name:" TRINIDAD", sub:"1868 - 1951\nTrining" },
+    { name:" SOLEDAD", sub:"1870 - 1929\nCholeng" },
+  ],
+  ownFamily: {
+    father:{ name:"JOSE RIZAL", sub:"1861 - 1896", highlight:true },
+    mother:{ name:"JOSEPHINE BRACKEN", sub:"1876 - 1902\nWife (Ireland)" },
+    child:{ name:"FRANCISCO RIZAL", sub:"1895 - 1895\nSon - Died at Birth" },
+  }
+};
+
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const Card = m => `
+  <article class="person ${m.variant?`person--${m.variant}`:""} ${m.highlight?"person--highlight":""}">
+    <h3>${esc(m.name)}</h3><p>${esc(m.sub)}</p>
+  </article>`;
+
+document.getElementById("app").innerHTML = `
+  <h2 class="section-title">Grandparents</h2>
+  <div class="row two">${DATA.grandparents.slice(0,2).map(Card).join("")}</div>
+  <div style="height:12px"></div>
+  <div class="row two">${DATA.grandparents.slice(2).map(Card).join("")}</div>
+  <div class="connector-v"></div>
+  <h2 class="section-title">Parents</h2>
+  <div class="row two">${DATA.parents.map(Card).join("")}</div>
+  <div class="connector-v"></div>
+  <h2 class="section-title">11 Siblings &nbsp;|&nbsp; Jose is the 7th</h2>
+  <div class="grid-4">${DATA.siblingsTop.map(Card).join("")}</div>
+  <div class="grid-3">${DATA.siblingsBottom.map(Card).join("")}</div>
+  <h2 class="section-title">Rizal's Own Family</h2>
+  <div class="couple">${Card(DATA.ownFamily.father)}${Card(DATA.ownFamily.mother)}</div>
+  <div class="child-wrap">
+    <article class="person person--child"><h3>${esc(DATA.ownFamily.child.name)}</h3><p>${esc(DATA.ownFamily.child.sub)}</p></article>
+  </div>
+`;
+</script>
+</body>
+</html>
