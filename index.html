@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Family Tree of Dr. Jose Rizal - Dark Cyan Neon, Click to view description" />
+<meta name="description" content="Family Tree of Dr. Jose Rizal" />
 <title>Family Tree of Dr. Jose Rizal </title>
 <style>
-  
+ 
   :root{
     --bg:#00141a; --ink:#eaffff; --muted:#8adbe8;
     --cyan:#00e5ff; --cyan-soft:#00bcd4;
@@ -70,7 +70,7 @@
   .person--highlight p{color:#003d47}
   .person .tap{margin-top:8px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.08em;color:#7ee8f5;opacity:.85}
 
- 
+  
   .couple{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;position:relative}
   .couple .person{flex:1 1 300px;max-width:380px}
   .couple::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:20px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
@@ -78,7 +78,7 @@
   .child-wrap::before{content:"";position:absolute;left:50%;top:-20px;width:3px;height:20px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
   .child-wrap .person{max-width:420px;width:100%}
 
-  
+ 
   .modal-backdrop{
     position:fixed;inset:0;background:rgba(0,10,14,.75);backdrop-filter:blur(3px);
     display:none;align-items:center;justify-content:center;padding:18px;z-index:100;
@@ -108,14 +108,14 @@
     <h1>FAMILY TREE OF DR. JOSE RIZAL</h1>
     <p>Jose Protacio Rizal Mercado y Alonso Realonda &nbsp;|&nbsp; June 19, 1861 - Dec. 30, 1896</p>
     <span class="badge">11 SIBLINGS &nbsp;•&nbsp; JOSE IS THE 7TH</span>
-    <p class="hint">👆 Click any name to see a short description</p>
+
   </header>
 
   <div id="app"></div>
-  <p class="footnote">Dark Cyan Professional Version | Based on Rizal Law (RA 1425)</p>
+  <p class="footnote">Based on Rizal Law (RA 1425)</p>
 </main>
 
-
+<!-- MODAL -->
 <div class="modal-backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalName">
   <div class="modal">
     <button class="modal-close" id="closeBtn" aria-label="Close">✕</button>
@@ -161,7 +161,7 @@ const DATA = {
   }
 };
 
-/
+
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const Card = (m, id) => `
   <article class="person ${m.variant?`person--${m.variant}`:""} ${m.highlight?"person--highlight":""}" data-id="${id}" tabindex="0" role="button" aria-label="View details of ${esc(m.name)}">
